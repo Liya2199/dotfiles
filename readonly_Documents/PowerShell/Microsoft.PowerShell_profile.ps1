@@ -31,7 +31,9 @@ function fuck {
 # === winget install oh-my-posh ===
 #oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\montys.omp.json" | Invoke-Expression
 #oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\fish.omp.json" | Invoke-Expression
-oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\powerlevel10k_rainbow.omp.json" | Invoke-Expression
+
+#oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\powerlevel10k_rainbow.omp.json" | Invoke-Expression
+
 #oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\night-owl.omp.json" | Invoke-Expression
 #oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\blueish.omp.json" | Invoke-Expression
 #oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\catppuccin.omp.json" | Invoke-Expression
@@ -45,10 +47,10 @@ oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\powerlevel10k_rainbow.omp.j
 
 # 优化快捷键：把 [上箭头] 和 [下箭头] 改为自动匹配前缀
 # 这样你输入 "cd" 再按上箭头，就只会循环出现 cd 开头的历史，不再需要按 F8 
-Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
-Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+#Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
+#Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 # 开启 Tab 键的菜单补全模式
-Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+#Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
 # 这一行命令会直接用记事本打开你所有的历史记录文件
 # notepad (Get-PSReadLineOption).HistorySavePath
 
@@ -56,7 +58,7 @@ Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
 
 # ====== zoxide AND starship ======
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
-#Invoke-Expression (&starship init powershell)
+Invoke-Expression (&starship init powershell)
 
 # ====== superfile 出现黑框因为东亚字符 ======
 $env:RUNEWIDTH_EASTASIAN = 0
