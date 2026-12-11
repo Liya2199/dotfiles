@@ -85,3 +85,5 @@ nnoremap <C-l> <C-w>l
 
 " 启动时光标回到上次位置
 autocmd BufReadPost * if line("'\"")>1 && line("'\"")<=line("$") | exe "normal! g'\"" | endif
+" 设置Lex窗口宽度为总宽度的 30%
+let g:netrw_winsize = 30

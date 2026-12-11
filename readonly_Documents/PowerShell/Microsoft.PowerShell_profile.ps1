@@ -62,6 +62,8 @@ Invoke-Expression (&starship init powershell)
 
 # ====== superfile 出现黑框因为东亚字符 ======
 $env:RUNEWIDTH_EASTASIAN = 0
+# ===== file PATH =====
+$env:YAZI_FILE_ONE = "C:\Program Files\Git\usr\bin\file.exe"
 
 # ====== Fastfetch配置 ======
 # Fastfetch, 25完整卡片风，28/29极简风格，31新世纪福音战士

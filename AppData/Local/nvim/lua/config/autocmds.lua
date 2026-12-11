@@ -37,3 +37,12 @@ vim.api.nvim_create_autocmd("VimEnter", {
     end
   end,
 })
+
+-- python 的 import 模块名单独上色。
+-- tokyonight 里 @module 链接到 Include，和 import 关键字同色，模块名看着就像没高亮。
+-- treesitter 的高亮会先找 @<capture>.<lang>，所以这个组只影响 python。
+local function python_module_hl()
+  vim.api.nvim_set_hl(0, "@module.python", { fg = "#82aaff" })
+end
+python_module_hl()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = python_module_hl })

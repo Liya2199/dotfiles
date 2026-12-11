@@ -12,6 +12,14 @@ vim.g.root_spec = { "cwd" }
 -- vim.g.lazyvim_picker = "telescope"
 -- 这会让所有由 Neovim 启动的 Node 进程（包括所有 LSP）都遵循这个内存限制
 vim.env.NODE_OPTIONS = "--max-old-space-size=1024" -- 防止Copilot language server占用过多内存
+-- 【Windows + MinGW 专用】Neovim 用 \\?\ 延长路径启动子进程，tree-sitter 据此拼出 \\?\C:\...\parser.so，
+-- 而 MinGW 的 ld.exe 打不开 \\?\ 路径 → 所有 :TSInstall 编译必失败（报 Invalid argument）。
+-- ccshim.exe 只是把参数里的 \\?\ 剥掉再交给 gcc。源码：nvim-data/bin/ccshim.c
+if vim.fn.has("win32") == 1 then
+  local shim = vim.fs.joinpath(vim.fn.stdpath("data"), "bin", "ccshim.exe")
+  if vim.uv.fs_stat(shim) then vim.env.CC = shim end
+end
+
 -- 保持独立剪贴板，否则会有进程遗留，导致:qa无法完全关闭nvim进程
 vim.opt.clipboard = "" -- Lua不同步系统剪贴板，保持Neovim独立
 if vim.g.neovide or vim.g.nvy then

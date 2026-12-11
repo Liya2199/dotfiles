@@ -12,6 +12,7 @@ alias et='eza --tree --icons'
 
 export EDITOR='E:\\DEV_PACKAGE\\scoop\\shims\\vim.exe'
 alias vim='E:\\DEV_PACKAGE\\scoop\\shims\\vim.exe'
+#alias vim='/e/DEV_PACKAGE/scoop/shims/vim'
 # Added by fuckit.sh installer
 source /c/Users/21894/.fuck/main.sh
 

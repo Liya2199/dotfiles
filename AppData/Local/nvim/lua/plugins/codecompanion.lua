@@ -21,11 +21,20 @@ return {
                 models_endpoint = "/v1/models",
               },
               handlers = {
-                -- 提取 reasoning_content（旧格式名 parse_message_meta，与内置 deepseek/kimi 同款）
-                parse_message_meta = require("codecompanion.adapters.http.deepseek").handlers.response.parse_meta,
-                -- 解析 modelscope 响应头配额（discussion #2395：必须保持旧格式，扁平挂在 handlers 下）
+                -- 覆盖 setup：委托 openai_legacy.setup，按模型合并 opts（has_vision/can_reason/can_use_tools）并做视觉门控
+                setup = function(self)
+                  return require("codecompanion.adapters.http.openai_legacy").handlers.setup(self)
+                end,
+                -- 提取 reasoning_content：扁平 handler 用 (self, data) 调用，需包装成 deepseek parse_meta 期望的 { data = data }
+                parse_message_meta = function(self, data)
+                  return require("codecompanion.adapters.http.deepseek").handlers.response.parse_meta(
+                    self,
+                    { data = data }
+                  )
+                end,
+                -- 解析 modelscope 响应头配额（扁平挂在 handlers 下；v20 起 http.openai 是 Responses 适配器，错误日志改用 openai_legacy）
                 on_exit = function(self, data)
-                  require("codecompanion.adapters.http.openai").handlers.on_exit(self, data)
+                  require("codecompanion.adapters.http.openai_legacy").handlers.on_exit(self, data)
                   local headers = data and data.headers
                   if not headers then
                     return
@@ -79,12 +88,27 @@ return {
                     ["Qwen/Qwen3.5-35B-A3B"] = {
                       formatted_name = "Qwen3.5 35B A3B",
                       meta = { context_window = 131072 },
-                      opts = { can_reason = true, can_use_tools = true },
+                      opts = { can_reason = true, can_use_tools = true, has_vision = true },
                     },
                     ["stepfun-ai/Step-3.7-Flash"] = {
                       formatted_name = "Step 3.7 Flash",
                       meta = { context_window = 131072 },
                       opts = { can_reason = true, can_use_tools = true },
+                    },
+                    ["deepseek-ai/DeepSeek-V4.1-Flash-1017"] = {
+                      formatted_name = "DeepSeek V4.1 Flash",
+                      meta = { context_window = 131072 },
+                      opts = { can_reason = true, can_use_tools = true, has_vision = true },
+                    },
+                    ["Qwen/Qwen3.8-Flash-Next"] = {
+                      formatted_name = "Qwen3.8 Flash Next",
+                      meta = { context_window = 131072 },
+                      opts = { can_reason = true, can_use_tools = true, has_vision = true },
+                    },
+                    ["Qwen/Qwen3.8-27B"] = {
+                      formatted_name = "Qwen3.8 27B",
+                      meta = { context_window = 131072 },
+                      opts = { can_reason = true, can_use_tools = true, has_vision = true },
                     },
                   },
                 },
@@ -101,7 +125,6 @@ return {
       -- 界面美化（依然配合你的 render-markdown）
       display = {
         chat = {
-          render_distractions = false,
           --show_settings = true, -- 这样你能在窗口顶部看到当前适配器
         },
         action_palette = {
