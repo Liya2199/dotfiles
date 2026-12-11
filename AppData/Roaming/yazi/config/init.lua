@@ -1,0 +1,3 @@
+-- ~/.config/yazi/init.lua
+--require("autosession"):setup()
+--require("mime-ext"):setup()

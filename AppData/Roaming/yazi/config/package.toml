@@ -1,0 +1,27 @@
+[[plugin.deps]]
+use = "boydaihungst/mediainfo"
+rev = "f6e4760"
+hash = "45f41d67cf4a0b0943c590a9dfd67b85"
+
+[[plugin.deps]]
+use = "AnirudhG07/rich-preview"
+rev = "02597c4"
+hash = "33982a6e2d6df07619a2a0fc163a0950"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:mime-ext"
+rev = "bebf713"
+hash = "606a2b2f306ad947de3fc805ad9ecee3"
+
+[[plugin.deps]]
+use = "Sonico98/exifaudio"
+rev = "4506f9d"
+hash = "4761fffb60a12d37096c34a356380cdf"
+
+[[plugin.deps]]
+use = "barbanevosa/autosession"
+rev = "7a12b20"
+hash = "f9b76184511c983db7c6f719eea1e14d"
+
+[flavor]
+deps = []

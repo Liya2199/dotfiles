@@ -1,0 +1,6 @@
+  2026-12-10T09:56:39.374952Z DEBUG yazi_dds::client: Started new DDS server on instance 1796896599371453
+    at yazi-dds\src\client.rs:100
+
+  2026-12-10T09:56:39.375242Z DEBUG yazi_dds::client: Connected to existing DDS server on instance 1796896599371453
+    at yazi-dds\src\client.rs:91
+
