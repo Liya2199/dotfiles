@@ -36,22 +36,22 @@ edit = [
 # %* 指代多个文件，%1指代一个文件，%s占位符
 	#{ run = "${EDITOR:-vi} %s", desc = "$EDITOR",      for = "unix", block = true },
 	{ run = "neovide %s --frame none",       desc = "neovide open", for = "windows", orphan = true},
-	{ run = "vim %* ",       desc = "vim edit", for = "windows", block = true},
-	{ run = "notepad3 %*",      desc = "notepad3",     for = "windows", orphan = true},	
-	{ run = "code %*",          desc = "code",         for = "windows", orphan = true },
-	#{ run = "code -w %*",       desc = "code (block)", for = "windows", block = true },
-	{ run = "nvim %*",          desc = "nvim",         for = "windows", block = true},
+	{ run = "vim %s ",       desc = "vim edit", for = "windows", block = true},
+	{ run = "notepad3 %s",      desc = "notepad3",     for = "windows", orphan = true},	
+	{ run = "code %s",          desc = "code",         for = "windows", orphan = true },
+	#{ run = "code -w %s",       desc = "code (block)", for = "windows", block = true },
+	{ run = "nvim %s",          desc = "nvim",         for = "windows", block = true},
 ]
 play = [
 	{ run = "xdg-open %s1",                desc = "Play", for = "linux" },
 	{ run = "open %s",                     desc = "Play", for = "macos" },
 	{ run = 'mpv --force-window --loop-file %s', orphan = true, desc = "MPV Play", for = "windows" },
-	{ run = 'start "" %*', orphan = true, desc = "System Play", for = "windows" }, #potlayer default/ media player
+	{ run = 'start "" %s1', orphan = true, desc = "System Play", for = "windows" }, #potlayer default/ media player
 	#{ run = 'mpv "" %*', orphan = true, desc = "Play", for = "windows" },
 	
 	{ run = "termux-open %s1",             desc = "Play", for = "android" },
 	{ run = "mediainfo %s1; echo 'Press enter to exit'; read _", block = true, desc = "Show media info", for = "unix" },
-	{ run = "mediainfo %* & pause", block = true, desc = "Show media info", for = "windows" },
+	{ run = "mediainfo %s & pause", block = true, desc = "Show media info", for = "windows" },
 ]
 open = [
 #	{ run = "neovide %* --frame none", desc = "Neovide Folder", for = "windows", orphan = true },
@@ -90,6 +90,10 @@ open_default = [
 run_python = [ 
     { run = 'python %s', desc = "Run with Python", block = true, for = "windows"},
 ]
+run_ps1 = [
+    { run = 'powershell -File %s', desc = "Run with Powershell", block = true, for = "windows" },
+]
+
 
 [open]
 prepend_rules = [
@@ -115,7 +119,9 @@ rules = [
   { url = "*.{png,jpg,jpeg,gif,webp,bmp,avif}", use = "image_viewer" },
 	{ url = "*.{mp4,mkv,avi,webm,mov}",           use = "play" },
   { url = "*.{ps1,bat,cmd,sh,zsh}", use = ["edit", "open", "reveal"] },
-  { url = "*.py", use = ["edit", "run_python"] },
+  { url = "*.py", use = [ "run_python", "edit"] },
+  { url = "*.txt", use = ["open_default", "reveal"] },
+  { url = "*.equb", use = ["open_default", "reveal"] },
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image

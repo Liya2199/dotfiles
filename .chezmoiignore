@@ -1,3 +1,8 @@
 #这里配置忽略的文件或者文件夹
 .config/wezterm/.git
 AppData/Local/nvim/.git
+
+**/.git
+**/.git/**
+**/dot_git
+**/dot_git/**
